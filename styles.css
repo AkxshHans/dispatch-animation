@@ -1,0 +1,165 @@
+/* styles.css
+   IMPORTANT: This scaffold is designed to snap to pixel-perfect once
+   the exact fonts, color tokens, spacings, radii, and shadows from the
+   reference site are pasted into the variables and utility classes below.
+*/
+
+:root{
+  /* Replace these with exact values from the reference site's computed styles */
+  --bg: #0a0a0a;
+  --surface: rgba(255,255,255,0.04);
+  --ink: #e7e7e7;
+  --muted: rgba(231,231,231,0.72);
+  --line: rgba(255,255,255,0.10);
+  --accent: #10b981;   /* emerald placeholder */
+  --cta: #e6f54a;      /* lime placeholder */
+  --glass: rgba(10,10,10,0.6);
+  --shadow: 0 10px 40px rgba(0,0,0,0.35);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-lg: 24px;
+  --nav-h: 72px;
+
+  /* Typography tokens (replace to exact reference) */
+  --font-sans: "Inter var", Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --tracking-tight: -0.01em;
+  --tracking-wider: 0.02em;
+
+  --h1: clamp(2.2rem, 3.2vw + 1rem, 4rem);
+  --h2: clamp(1.8rem, 2.3vw + 1rem, 3rem);
+  --h3: clamp(1.4rem, 1.4vw + 1rem, 2.2rem);
+  --h4: 1.25rem;
+  --body: clamp(1rem, 0.3vw + 0.9rem, 1.125rem);
+  --small: 0.875rem;
+
+  /* Layout */
+  --track-w: min(1200px, 92vw);
+  --gutter: 28px;
+  --pad-y: clamp(56px, 7vw, 112px);
+
+  /* Animation defaults (replace to match reference timelines) */
+  --ease: cubic-bezier(.22,.61,.36,1);
+  --dur-sm: 0.6s;
+  --dur-md: 1s;
+  --dur-lg: 1.8s;
+  --stagger: 0.05;
+}
+
+@media (max-width: 1024px){
+  :root{ --track-w: min(1024px, 94vw); }
+}
+@media (max-width: 768px){
+  :root{ --nav-h: 64px; --gutter: 20px; }
+}
+
+/* Base */
+body{
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: var(--weight-regular);
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+h1,h2,h3,h4{letter-spacing: var(--tracking-tight); margin: 0 0 12px}
+h1{font-size: var(--h1); font-weight: 800}
+h2{font-size: var(--h2); font-weight: 700}
+h3{font-size: var(--h3); font-weight: 700}
+p{margin: 0 0 14px; font-size: var(--body); color: var(--muted)}
+.small{font-size: var(--small); color: var(--muted)}
+
+.container{width: var(--track-w); margin: 0 auto; padding: 0 var(--gutter)}
+
+/* Components mimicking modern landing sections — adjust to match reference */
+.hero{
+  position: relative; display:grid; align-items:center; min-height: calc(100dvh - var(--nav-h));
+  padding: var(--pad-y) 0;
+}
+.hero .eyebrow{display:inline-flex; gap:8px; align-items:center; font-size:0.85rem; color:var(--muted)}
+.hero .title{max-width: 14ch}
+.hero .lead{max-width: 56ch}
+.hero .cta-row{display:flex; gap:12px; margin-top: 22px; flex-wrap:wrap}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding: 12px 18px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink);
+  transition: transform var(--dur-sm) var(--ease), background var(--dur-sm) var(--ease);
+  text-decoration:none; font-weight:600;
+}
+.btn:hover{transform: translateY(-1px); background: rgba(255,255,255,0.08)}
+.btn.primary{background: var(--accent); color: #0a0a0a; border-color: transparent}
+.btn.primary:hover{filter: brightness(1.05)}
+
+.marquee{
+  overflow:hidden; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  background: rgba(255,255,255,0.03)
+}
+.marquee-track{display:flex; gap:56px; padding:16px 0; will-change: transform}
+.marquee-track:hover{animation-play-state: paused}
+
+/* Feature grid */
+.features{padding: var(--pad-y) 0}
+.grid{display:grid; gap:16px; grid-template-columns: repeat(12, 1fr)}
+.card{
+  grid-column: span 4; border: 1px solid var(--line); border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  box-shadow: var(--shadow); padding: 20px;
+}
+.card h3{margin-bottom: 6px}
+.card p{margin:0}
+
+@media (max-width: 1024px){
+  .card{grid-column: span 6}
+}
+@media (max-width: 640px){
+  .grid{grid-template-columns: repeat(6, 1fr)}
+  .card{grid-column: span 6}
+}
+
+/* Pricing */
+.pricing{padding: var(--pad-y) 0}
+.tiers{display:grid; gap:16px; grid-template-columns: repeat(3, 1fr)}
+.tier{border:1px solid var(--line); border-radius: var(--radius-lg); padding: 24px; background: rgba(255,255,255,0.03)}
+.tier .price{font-size:2rem; font-weight:800; margin:8px 0 14px}
+.tier ul{list-style:none; padding:0; margin:0; display:grid; gap:10px}
+.tier li{display:flex; gap:10px; align-items:flex-start; color: var(--muted)}
+.tier .btn{margin-top: 16px}
+
+@media (max-width: 900px){
+  .tiers{grid-template-columns: 1fr}
+}
+
+/* About */
+.about{padding: var(--pad-y) 0}
+
+/* Contact */
+.contact{padding: var(--pad-y) 0}
+.form{display:grid; gap:12px; max-width: 560px}
+.input, textarea{
+  width:100%; background: rgba(255,255,255,0.04); color: var(--ink); border:1px solid var(--line);
+  border-radius: 12px; padding: 12px 14px; font: inherit;
+}
+.input:focus, textarea:focus{outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(16,185,129,0.25)}
+
+/* Sticky/glass header behaviors are defined inline in index.html critical CSS;
+   extend here if the reference uses exact blur/opacity values */
+
+
+/* === Injected content styles (kept minimal to preserve existing design) === */
+.eyebrow{color: var(--accent); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .85rem}
+.lead{opacity:.92}
+.tag{display:inline-flex; align-items:center; gap:.4rem; padding:.35rem .6rem; border:1px solid var(--line); border-radius:999px; font-size:.8rem; color:var(--muted)}
+.metric{display:flex; align-items:center; justify-content:space-between; padding:1rem; border-radius:14px; background:rgba(255,255,255,0.03); border:1px dashed var(--line)}
+.metric b{font-size:1.2rem}
+.spark{height:44px; width:150px; background:linear-gradient(90deg, rgba(255,255,255,.0), rgba(255,255,255,.35), rgba(255,255,255,.0)); filter:blur(12px); border-radius:999px}
+.logos{display:grid; grid-template-columns:repeat(6,1fr); gap:.9rem; opacity:.9}
+.logo-tile{background:rgba(255,255,255,0.03); border:1px solid var(--line); padding:14px; border-radius:12px; display:grid; place-items:center}
+.tiers .plan{position:relative}
+.ribbon{position:absolute; top:12px; right:12px; font-size:.7rem; background:var(--surface); color:var(--ink); padding:.25rem .5rem; border-radius:999px; font-weight:800; border:1px solid var(--line)}
+.cta-banner{background:linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.03)); border:1px solid var(--line); padding:1.6rem; border-radius:22px; display:flex; align-items:center; justify-content:space-between; gap:1rem}
+@media (max-width: 1024px){ .logos{grid-template-columns:repeat(4,1fr)} }
+@media (max-width: 640px){ .logos{grid-template-columns:repeat(3,1fr)} .cta-banner{flex-direction:column; align-items:stretch} }

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <g fill="none" stroke="none">
+    <rect width="256" height="256" rx="28" fill="#0a0a0a"/>
+    <circle cx="128" cy="128" r="86" fill="#10b981" opacity="0.1"/>
+    <path d="M56 152h56l24-48h64" stroke="#10b981" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="104" cy="168" r="10" fill="#e7e7e7"/>
+    <circle cx="184" cy="168" r="10" fill="#e7e7e7"/>
+    <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#e7e7e7" font-family="Inter, Arial" font-size="22" letter-spacing="1.5">AutoDispatchAI</text>
+  </g>
+</svg>
